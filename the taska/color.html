@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Palette Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #08172f; color: white; padding: 28px; }
+    h1 { font-size: 40px; margin-bottom: 24px; border-bottom: 3px solid rgba(255,255,255,0.15); padding-bottom: 8px; }
+    .container {
+      max-width: 1260px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 26px;
+      max-height: 2000px;
+    }
+    .left, .right { display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      border-radius: 16px;
+      padding: 18px;
+      border: 3px solid;
+      background: rgba(255,255,255,0.03);
+    }
+    .blue { border-color: #2f7cff; }
+    .purple { border-color: #8b5cf6; }
+    .green { border-color: #00d3a7; }
+    .cyan { border-color: #00d7ff; }
+    .orange { border-color: #ffb020; }
+    .card h2 { font-size: 18px; margin-bottom: 14px; }
+    pre {
+      background: rgba(255,255,255,0.05);
+      padding: 100px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .color-box {
+      height: 230px;
+      border-radius: 10px;
+      display: flex;
+      align-items: end;
+      padding: 10px;
+      font-weight: bold;
+      color: black;
+      cursor: pointer;
+    }
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    ul { list-style: none; line-height: 1.8; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="right" style="grid-column: 1 / span 2;">
+      <div class="card cyan">
+        <h2>Color Palette Preview</h2>
+        <div class="palette" id="palette"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getRandomColor() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function copyColor(color) {
+      navigator.clipboard.writeText(color);
+      alert('Color copied!');
+    }
+
+    function createPalette() {
+      const palette = document.getElementById('palette');
+      palette.innerHTML = '';
+
+      for (let i = 0; i < 5; i++) {
+        const color = getRandomColor();
+        const box = document.createElement('div');
+        box.className = 'color-box';
+        box.style.background = color;
+        box.textContent = color.replace('#', '');
+        box.addEventListener('click', () => copyColor(color));
+        palette.appendChild(box);
+      }
+    }
+
+    createPalette();
+  </script>
+</body>
+</html>

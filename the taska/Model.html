@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generated Table Preview</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #081a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 900px;
+      max-width: 100%;
+      background: #10273a;
+      border: 2px solid #00cfff;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .title {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .table-box {
+      border: 2px solid #00cfff;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #d7e8f5;
+    }
+
+    thead {
+      background: #11435a;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #0d2a3f;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #123147;
+    }
+
+    .active {
+      color: #00e6a8;
+      font-weight: bold;
+    }
+
+    .pending {
+      color: #ffd54f;
+      font-weight: bold;
+    }
+
+    .inactive {
+      color: #ff4fa3;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">Generated Table Preview</div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      { id: 1, name: 'John Doe', role: 'Developer', status: 'Active' },
+      { id: 2, name: 'Jane Smith', role: 'Designer', status: 'Pending' },
+      { id: 3, name: 'Bob Johnson', role: 'Manager', status: 'Active' },
+      { id: 4, name: 'Alice Brown', role: 'QA Engineer', status: 'Inactive' }
+    ];
+
+    const tableBody = document.getElementById('table-body');
+
+    data.forEach(item => {
+      const row = document.createElement('tr');
+
+      row.innerHTML = `
+        <td>${item.id}</td>
+        <td>${item.name}</td>
+        <td>${item.role}</td>
+        <td class="${item.status.toLowerCase()}">${item.status}</td>
+      `;
+
+      tableBody.appendChild(row);
+    });
+  </script>
+</body>
+</html>
